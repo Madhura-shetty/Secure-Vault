@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure-Vault | AES File Encryption</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔒 Secure-Vault</h1>
+      <p class="subtitle">Cryptography &amp; Network Security Mini-Project — Phase 1 (AES)</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Encrypt a File</h2>
+        <p class="desc">Select a file to encrypt with AES-256. Download the resulting <code>.svenc</code> package.</p>
+        <input type="file" id="encryptFileInput" />
+        <button id="encryptBtn">Encrypt</button>
+        <div id="encryptStatus" class="status"></div>
+      </section>
+
+      <section class="card">
+        <h2>Decrypt a File</h2>
+        <p class="desc">Select a previously encrypted <code>.svenc</code> file to recover the original file.</p>
+        <input type="file" id="decryptFileInput" accept=".svenc" />
+        <button id="decryptBtn">Decrypt</button>
+        <div id="decryptStatus" class="status"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Algorithm used in this phase: <strong>AES-256 (CBC mode)</strong> via Python's <code>cryptography</code> library.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

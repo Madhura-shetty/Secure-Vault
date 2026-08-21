@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+env/
+.venv/
+
+# Flask
+instance/
+
+# Backend temp files / generated packages
+backend/temp/
+*.svenc
+
+# RSA keys (added in Phase 2 - never commit private keys)
+backend/keys/
+*.pem
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
