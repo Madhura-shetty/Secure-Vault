@@ -1,24 +1,14 @@
 """
 app.py
 ------
-Flask backend for Secure-Vault (Phase 2: AES file encryption + RSA
-key protection).
+Flask backend for Secure-Vault (Phase 1).
 
 Endpoints:
     GET  /                -> serves the frontend (index.html)
-    POST /api/encrypt      -> accepts a file, returns an RSA+AES
-                               encrypted .svenc package
-    POST /api/decrypt      -> accepts a .svenc package, returns the
-                               original file
+    POST /api/encrypt      -> accepts a file, returns an encrypted .svenc file
+    POST /api/decrypt      -> accepts a .svenc file, returns the original file
 
-Workflow:
-    Encrypt: file -> AES encrypt -> RSA-protect AES key -> package
-    Decrypt: package -> RSA-recover AES key -> AES decrypt -> file
-
-The RSA private key lives only on the backend (backend/keys/private_key.pem)
-and is never sent to the frontend or included in any API response.
-
-SHA-256 integrity verification is added in Phase 3.
+Phase 1 uses AES-256 only. RSA and SHA-256 are added in later phases.
 """
 
 import os
@@ -26,8 +16,7 @@ import uuid
 from flask import Flask, request, send_file, jsonify
 from werkzeug.utils import secure_filename
 
-from crypto import package as crypto_package
-from crypto import rsa as rsa_crypto
+import crypto_utils
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FRONTEND_DIR = os.path.join(BASE_DIR, "..", "frontend")
@@ -39,10 +28,6 @@ app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path="")
 
 MAX_CONTENT_LENGTH = 50 * 1024 * 1024  # 50 MB, generous limit for an academic demo
 app.config["MAX_CONTENT_LENGTH"] = MAX_CONTENT_LENGTH
-
-# Load (or generate on first run) the RSA key pair once at startup.
-# The private key object stays only in this process's memory from here on.
-RSA_PRIVATE_KEY, RSA_PUBLIC_KEY = rsa_crypto.load_or_create_keypair()
 
 
 @app.route("/")
@@ -66,11 +51,11 @@ def encrypt():
         return jsonify({"error": "Uploaded file is empty."}), 400
 
     try:
-        # file -> AES encrypt -> RSA-protect AES key -> package
-        package = crypto_package.build_package(plaintext, RSA_PUBLIC_KEY)
+        package = crypto_utils.encrypt_file_bytes(plaintext)
     except Exception as exc:
         return jsonify({"error": f"Encryption failed: {exc}"}), 500
 
+    # Write to a temp file so we can use Flask's send_file for a clean download
     token = uuid.uuid4().hex
     out_path = os.path.join(TEMP_DIR, f"{token}.svenc")
     with open(out_path, "wb") as f:
@@ -105,14 +90,14 @@ def decrypt():
         return jsonify({"error": "No file selected."}), 400
 
     original_name = secure_filename(uploaded.filename)
+    # Strip the .svenc extension (if present) to recover a sensible output name
     if original_name.endswith(".svenc"):
         original_name = original_name[: -len(".svenc")]
 
     package = uploaded.read()
 
     try:
-        # package -> RSA-recover AES key -> AES decrypt -> file
-        plaintext = crypto_package.parse_and_decrypt(package, RSA_PRIVATE_KEY)
+        plaintext = crypto_utils.decrypt_file_bytes(package)
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
     except Exception as exc:
@@ -141,4 +126,4 @@ def decrypt():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5001)
+    app.run(host="127.0.0.1", port=5001, debug=True)

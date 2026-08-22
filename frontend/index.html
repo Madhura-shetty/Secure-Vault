@@ -10,17 +10,13 @@
   <div class="container">
     <header>
       <h1>🔒 Secure-Vault</h1>
-      <p class="subtitle">Cryptography &amp; Network Security Mini-Project — Phase 2 (AES + RSA)</p>
+      <p class="subtitle">Cryptography &amp; Network Security Mini-Project — Phase 1 (AES)</p>
     </header>
 
     <main>
       <section class="card">
         <h2>Encrypt a File</h2>
-        <p class="desc">
-          Select a file. It is encrypted with a fresh AES-256 key, and that
-          key is then protected using the server's RSA public key
-          (RSA-2048, OAEP padding) before download.
-        </p>
+        <p class="desc">Select a file to encrypt with AES-256. Download the resulting <code>.svenc</code> package.</p>
         <input type="file" id="encryptFileInput" />
         <button id="encryptBtn">Encrypt</button>
         <div id="encryptStatus" class="status"></div>
@@ -28,11 +24,7 @@
 
       <section class="card">
         <h2>Decrypt a File</h2>
-        <p class="desc">
-          Select a previously encrypted <code>.svenc</code> package. The
-          server uses its RSA private key to recover the AES key, then
-          decrypts the file. No key ever needs to be entered manually.
-        </p>
+        <p class="desc">Select a previously encrypted <code>.svenc</code> file to recover the original file.</p>
         <input type="file" id="decryptFileInput" accept=".svenc" />
         <button id="decryptBtn">Decrypt</button>
         <div id="decryptStatus" class="status"></div>
@@ -40,12 +32,7 @@
     </main>
 
     <footer>
-      <p>
-        Algorithms used in this phase:
-        <strong>AES-256 (CBC)</strong> for the file and
-        <strong>RSA-2048 (OAEP)</strong> to protect the AES key —
-        via Python's <code>cryptography</code> library.
-      </p>
+      <p>Algorithm used in this phase: <strong>AES-256 (CBC mode)</strong> via Python's <code>cryptography</code> library.</p>
     </footer>
   </div>
 
