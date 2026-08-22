@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure-Vault | AES File Encryption</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔒 Secure-Vault</h1>
+      <p class="subtitle">Cryptography &amp; Network Security Mini-Project — Phase 2 (AES + RSA)</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Encrypt a File</h2>
+        <p class="desc">
+          Select a file. It is encrypted with a fresh AES-256 key, and that
+          key is then protected using the server's RSA public key
+          (RSA-2048, OAEP padding) before download.
+        </p>
+        <input type="file" id="encryptFileInput" />
+        <button id="encryptBtn">Encrypt</button>
+        <div id="encryptStatus" class="status"></div>
+      </section>
+
+      <section class="card">
+        <h2>Decrypt a File</h2>
+        <p class="desc">
+          Select a previously encrypted <code>.svenc</code> package. The
+          server uses its RSA private key to recover the AES key, then
+          decrypts the file. No key ever needs to be entered manually.
+        </p>
+        <input type="file" id="decryptFileInput" accept=".svenc" />
+        <button id="decryptBtn">Decrypt</button>
+        <div id="decryptStatus" class="status"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Algorithms used in this phase:
+        <strong>AES-256 (CBC)</strong> for the file and
+        <strong>RSA-2048 (OAEP)</strong> to protect the AES key —
+        via Python's <code>cryptography</code> library.
+      </p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
