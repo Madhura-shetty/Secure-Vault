@@ -1,4 +1,4 @@
-# Python
+# Python
 __pycache__/
 *.pyc
 venv/
@@ -12,8 +12,10 @@ instance/
 backend/temp/
 *.svenc
 
-# RSA keys (added in Phase 2 - never commit private keys)
-backend/keys/
+# RSA keys (Phase 2+ - never commit private keys)
+# Keep the folder itself (via .gitkeep) but ignore every generated key file.
+backend/keys/*
+!backend/keys/.gitkeep
 *.pem
 
 # OS / editor
